@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | ESTUDIO JURÍDICO CRNKOVIC",
   },
   description:
-    "Más de 40 años de trayectoria brindando soluciones legales con integridad y visión moderna. Asesoría confiable para un futuro seguro.",
+    "Más de 10 años de trayectoria brindando soluciones legales con integridad y visión moderna. Asesoría confiable para un futuro seguro.",
   metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/logo (1).png",
