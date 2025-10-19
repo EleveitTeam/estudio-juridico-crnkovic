@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ESTUDIO JURÍDICO CRNKOVIC | Soluciones Legales con Integridad",
     description:
-      "Más de 40 años de trayectoria brindando soluciones legales con integridad y visión moderna.",
+      "Más de 10 años de trayectoria brindando soluciones legales con integridad y visión moderna.",
     url: SITE_URL,
     siteName: "ESTUDIO JURÍDICO CRNKOVIC",
     locale: "es_AR",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ESTUDIO JURÍDICO CRNKOVIC | Soluciones Legales con Integridad",
     description:
-      "Más de 40 años de trayectoria brindando soluciones legales con integridad y visión moderna.",
+      "Más de 10 años de trayectoria brindando soluciones legales con integridad y visión moderna.",
   },
 };
 
