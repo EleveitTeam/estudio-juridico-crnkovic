@@ -2,8 +2,6 @@ import SectionTransition from "./SectionTransition";
 import ScrollReveal from "./ScrollReveal";
 
 const ADDRESS = "F35M+V4 Las Heras, Santa Cruz, Argentina";
-// Consulta por dirección exacta (forzar uso de dirección en vez de coordenadas)
-const MAP_QUERY = "F35M+V4 Las Heras, Santa Cruz, Argentina";
 const PHONE_DISPLAY = "297 457-3242";
 const PHONE_DIAL = "+5492974573242";
 const WHATSAPP_URL = `https://wa.me/5492974573242?text=${encodeURIComponent("Hola, quisiera hacer una consulta.")}`;

@@ -3,8 +3,7 @@ import { Montserrat, Lato } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+import { absoluteUrl, BASE_DOMAIN } from "@/lib/site";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -18,14 +17,26 @@ const lato = Lato({
   weight: ["300", "400", "700"],
 });
 
+const practiceAreas = [
+  "Derecho de Familia",
+  "Derecho Laboral",
+  "Amparos de Salud",
+  "Derecho Penal",
+  "Derecho Administrativo",
+  "Ejecuciones y Cobros",
+  "Daños y Perjuicios / Mala Praxis",
+  "Defensa del Consumidor",
+  "Asesoramiento a Empresas y Sociedades",
+];
+
 export const metadata: Metadata = {
   title: {
-    default: "ESTUDIO JURÍDICO CRNKOVIC | Soluciones Legales con Integridad",
-    template: "%s | ESTUDIO JURÍDICO CRNKOVIC",
+    default: "Estudio Jurídico Crnkovic | Abogados en Santa Cruz y Chubut",
+    template: "%s | Estudio Jurídico Crnkovic",
   },
   description:
-    "Más de 10 años de trayectoria brindando soluciones legales con integridad y visión moderna. Asesoría confiable para un futuro seguro.",
-  metadataBase: new URL(SITE_URL),
+    "Estudio jurídico con abogados en Santa Cruz y Chubut, atención directa, consulta inicial y asesoramiento en familia, laboral, penal, administrativo y consumidor.",
+  metadataBase: new URL(BASE_DOMAIN),
   icons: {
     icon: "/logo (1).png",
     shortcut: "/logo (1).png",
@@ -35,21 +46,81 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "ESTUDIO JURÍDICO CRNKOVIC | Soluciones Legales con Integridad",
+    title: "Estudio Jurídico Crnkovic | Abogados en Santa Cruz y Chubut",
     description:
-      "Más de 10 años de trayectoria brindando soluciones legales con integridad y visión moderna.",
-    url: SITE_URL,
-    siteName: "ESTUDIO JURÍDICO CRNKOVIC",
+      "Atención directa de abogados del estudio, consulta inicial y asesoramiento legal en Santa Cruz y Chubut.",
+    url: absoluteUrl("/"),
+    siteName: "Estudio Jurídico Crnkovic",
+    images: [
+      {
+        url: absoluteUrl("/logo%20(1).png"),
+        width: 512,
+        height: 512,
+        alt: "Estudio Jurídico Crnkovic - Logo",
+      },
+    ],
     locale: "es_AR",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "ESTUDIO JURÍDICO CRNKOVIC | Soluciones Legales con Integridad",
-    description:
-      "Más de 10 años de trayectoria brindando soluciones legales con integridad y visión moderna.",
-  },
 };
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    name: "Estudio Jurídico Crnkovic",
+    description:
+      "Estudio jurídico con abogados en Santa Cruz y Chubut, atención directa y consulta inicial.",
+    url: absoluteUrl("/"),
+    image: absoluteUrl("/logo%20(1).png"),
+    logo: absoluteUrl("/logo%20(1).png"),
+    telephone: "+54 9 297 457-3242",
+    email: "estudiojuridicocrnk@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Galería Comercial - Local 10, Av. 25 de Mayo",
+      addressLocality: "Las Heras",
+      addressRegion: "Santa Cruz",
+      postalCode: "9017",
+      addressCountry: "AR",
+    },
+    hasMap:
+      "https://www.google.com/maps/search/?api=1&query=Galeria%20Comercial%20Local%2010%2C%20Av%2025%20de%20Mayo%2C%20Las%20Heras%20Santa%20Cruz%209017%20Argentina",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+    ],
+    sameAs: [
+      "https://m.facebook.com/EstudioJuridicoCrnk",
+      "https://instagram.com/estudiojuridicocrnk",
+    ],
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Santa Cruz" },
+      { "@type": "AdministrativeArea", name: "Chubut" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Áreas de Práctica",
+      itemListElement: practiceAreas.map((name) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name,
+        },
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Estudio Jurídico Crnkovic",
+    url: absoluteUrl("/"),
+  },
+];
 
 export default function RootLayout({
   children,
@@ -59,98 +130,10 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
-        {/* Force favicon to use site logo, overriding default favicon.ico */}
-        <link rel="icon" href="/logo (1).png?v=3" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/logo (1).png?v=3" />
-        <link rel="apple-touch-icon" href="/logo (1).png?v=3" />
-        {/* JSON-LD LocalBusiness */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LegalService",
-              name: "Estudio Jurídico Crnkovic",
-              description:
-                "Estudio jurídico en Santa Cruz y Chubut. Asesoría legal con enfoque estratégico y preventivo.",
-              url: SITE_URL,
-              image: `${SITE_URL}/logo (1).png`,
-              logo: `${SITE_URL}/logo (1).png`,
-              telephone: "+54 9 297 457-3242",
-              email: "estudiojuridicocrnk@gmail.com",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Galería Comercial — Local 10, Av. 25 de Mayo",
-                addressLocality: "Las Heras",
-                addressRegion: "Santa Cruz",
-                postalCode: "9017",
-                addressCountry: "AR",
-              },
-              hasMap:
-                "https://www.google.com/maps/search/?api=1&query=Galeria%20Comercial%20Local%2010%2C%20Av%2025%20de%20Mayo%2C%20Las%20Heras%2C%20Santa%20Cruz%209017%2C%20Argentina",
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: undefined,
-                longitude: undefined,
-              },
-              openingHoursSpecification: [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  dayOfWeek: [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                  ],
-                  opens: "09:00",
-                  closes: "18:00",
-                },
-              ],
-              sameAs: [
-                "https://m.facebook.com/EstudioJuridicoCrnk",
-                "https://instagram.com/estudiojuridicocrnk",
-              ],
-              areaServed: [
-                { "@type": "AdministrativeArea", name: "Santa Cruz" },
-                { "@type": "AdministrativeArea", name: "Chubut" },
-              ],
-              serviceOfferred: undefined,
-              makesOffer: {
-                "@type": "OfferCatalog",
-                name: "Servicios legales",
-                itemListElement: [
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Derecho Civil" },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Derecho Comercial" },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Derecho Laboral" },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Derecho de Familia" },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Sucesiones" },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Asesoramiento Preventivo" },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: { "@type": "Service", name: "Asesoramiento a Empresas y Sociedades" },
-                  },
-                ],
-              },
-            }),
+            __html: JSON.stringify(jsonLd),
           }}
         />
         <meta name="google-site-verification" content="PgCZFUqebkiuiEVyY82YMBK9h7M29VOcPPkffkH0mNM" />
@@ -159,12 +142,9 @@ export default function RootLayout({
         className={`${montserrat.variable} ${lato.variable} antialiased transition-all duration-300`}
       >
         <Header />
-        <main className="transition-all duration-500">
-          {children}
-        </main>
+        <main className="transition-all duration-500">{children}</main>
         <Footer />
       </body>
     </html>
   );
 }
-

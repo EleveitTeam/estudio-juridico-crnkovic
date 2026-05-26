@@ -1,24 +1,16 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl, SITE_HOST } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
   return {
     rules: [
       {
         userAgent: "*",
         allow: ["/"],
-        disallow: [
-          "/admin",
-          "/login",
-          "/cart",
-          "/api/",
-          "/_next/",
-        ],
+        disallow: ["/api/"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    sitemap: absoluteUrl("/sitemap.xml"),
+    host: SITE_HOST,
   };
 }
-
-

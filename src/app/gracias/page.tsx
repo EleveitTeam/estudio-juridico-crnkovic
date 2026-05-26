@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Gracias | ESTUDIO JURÍDICO CRNKOVIC",
+  title: "Gracias",
   description: "Gracias por tu consulta. Te responderemos con una evaluación inicial y próximos pasos.",
   alternates: {
     canonical: "/gracias",
